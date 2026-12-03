@@ -1,92 +1,109 @@
-# PeakDangoMusic · Muonium PEAK 播放器
+# PeakDangoMusic · MusicFree + Dango 歌词（PEAK）
 
-以 [MuoniumPlayer](https://github.com/zihe114514/MuoniumPlayer-multiversion) 的原生登录与曲库为核心，在 PEAK 内搜索、播放音乐，管理歌单、收藏和队列；地图歌词继续使用原有 Dango / Folia 渲染。
+在 PEAK 里用 **[MusicFree](https://github.com/maotoumao/MusicFree) 插件**搜索、播放，地图/屏幕歌词继续用 **Dango / Folia** 渲染与全部歌词设置。
 
-作者：**布洛芬（ZHIZHU4410 / BLF4410）** · Codex 辅助开发 · [支持作者](https://afdian.com/a/blf4410)
+本仓库基于 [ZHIZHU4410/PeakDangoMusic](https://github.com/ZHIZHU4410/PeakDangoMusic) 精简改造：**去掉网易云 / QQ / 酷狗 / GD 等原生多平台登录与曲库**，听歌只走 MusicFree 插件。
 
-[完整安装包](https://github.com/ZHIZHU4410/PeakDangoMusic/releases/latest) · [更新记录](CHANGELOG.md) · [安装说明](packaging/安装说明.md) · [源码许可](SOURCE.md)
+- 上游作者：**布洛芬（ZHIZHU4410 / BLF4410）** · [爱发电](https://afdian.com/a/blf4410)  
+- 本仓库：https://github.com/SwanCovetingFrog/PeakDangoMusic-MusicFree  
+- 插件协议与 MusicFree 桌面版兼容；**本仓库不附带任何第三方插件地址或文件**
 
-## 主菜单与界面
+[安装说明](packaging/安装说明.md) · [源码许可](SOURCE.md) · [MusicFree 说明](docs/MUSICFREE-README.md) · [精简说明](docs/SLIM.md)
 
-在 PEAK **主菜单右下角 → 音乐播放器**，或 **游戏选项 → 音乐播放器 → 打开播放器** 进入。
+## 功能
 
-右 Shift 打开/收起完整播放器；关闭后以可调位置的顶部胶囊小窗显示当前音乐，反斜杠键（\） 隐藏/显示小窗，两种界面互相切换。播放器采用侧栏导航与底部常驻播放栏，包含：首页、搜索音乐、发现歌单、我的歌单、本地收藏、播放历史、播放队列、账号中心、悬浮歌词、设置。
+### 听歌（MusicFree 插件）
 
-支持上一首/下一首、暂停/继续、拖动进度和音量调节。点击底部播放模式按钮切换顺序、单曲循环和随机播放。登录网易云后，可从网易云首页开启心动模式，使用「我喜欢的音乐」获取推荐，并在队列播完时补充歌曲。音乐开关独立于歌词显示，关闭歌词或收起播放器窗口时音乐可继续播放。在设置页可停止游戏内播放器。
+- 顶栏仅 **MusicFree** 音源；首页填写插件 **本地 `.js` 路径** 或 **http(s) URL**（含 `plugins.json` 订阅）
+- 搜索、播放、发现歌单/榜单、本地收藏、播放历史、播放队列
+- 插件提供 `search` / `getMediaSource` / `getLyric` 等能力；推荐/榜单依赖插件是否实现对应方法
+- 运行时需要 **Node.js 18+**（PATH 中有 `node`），插件在独立 Node 进程中执行
 
-进入地图听歌时，每分钟可在附近看到当前歌曲的一条热门评论，评论留在生成处并朝向镜头。可在「设置 → 地图热门评论」开关显示。
+### 歌词（Dango / Folia）
 
-进入地图时使用原版第一人称，视角切换键默认未绑定。在「设置 → 角色视角」中可直接选择视角，或点击「切换键」录入自定义按键。第二人称从角色前方回看自己，第三人称从背后跟随。
+- 世界悬浮歌词、屏幕歌词、Folia 全部样式、本地字体、昼夜字色、光晕、翻译、天气效果
+- 设置页可调位置、动画、偏移、字号等；歌词设置独立于播放器窗口
+- 地图可选闲置运镜、热门评论等原有体验（部分依赖历史功能，以实机为准）
 
-默认在地图中连续 45 秒无操作后，镜头会在人物近景、环境远景和周围风景之间切换。运镜按无操作时间计时，角色移动或姿势变化本身不重置计时。操作键鼠或手柄即可恢复所选视角。在「设置 → 角色视角」可关闭闲置运镜、调整等待时间或查看上次状态。
+### 其它
 
-闲置运镜的上下黑边会缓入缓出，底边固定显示当前歌词。地图悬浮歌词在同一镜头内沿用同一落点，接近画面边缘时平缓调整。
-
-这是 PEAK 原生适配界面。Muonium 的 Minecraft/Skija 原界面无法直接在 Unity 中运行，因此按其播放器结构重做了导航、账号、曲库与播放交互；没有把 Minecraft 程序嵌入游戏。
-
-## 平台、账号与歌单
-
-- **网易云 · 原生**：原生搜索与播放、二维码登录、精选歌单、登录后的每日推荐和个人歌单，可通过歌单ID打开曲目。
-- **QQ · 原生**：原生搜索与播放、QQ或微信扫码登录、推荐歌单和按ID打开歌单；已接入当前登录账号的个人歌单；真实账号权限仍需用户验收。
-- **酷狗 · 原生**：搜索、推荐歌单、个人歌单、扫码登录与取流适配。若「我的歌单」提示登录被拒绝，在「账号中心」生成新二维码并扫码确认。
-- **哔哩哔哩 · 原生**：视频音乐搜索、扫码登录和音频解析；播放需要本机 FFmpeg，收藏夹尚未适配。
-- **YouTube · 实验**：搜索、按ID打开歌单、本人浏览器 Cookie 登录；本机直连搜索为空，尚未验证可播。
-- **LX · 本地脚本**：首页指定自己的 JS 文件；五个曲库渠道搜索，取流交给脚本。内置 Rhino 沙箱及 ES5 转译器，不打包用户脚本。
-- **GD聚合**：保留全部10个平台入口，包括网易云、JOOX、哔哩哔哩、酷我、QQ、Tidal、Qobuz、Apple Music、YouTube Music、Spotify。聚合平台的实际开放情况由GD服务决定。
-
-账号中心选择原生平台，生成二维码，用对应手机App扫描并确认。二维码在本机生成或直接采用平台返回图片，不交给第三方二维码服务。平台登录凭证使用 Windows 当前用户 DPAPI 加密保存到 `BepInEx/config/PeakDangoMusic-Accounts.dpapi`；退出当前账号会清除对应平台的保存状态。YouTube 使用本人浏览器 Cookie 导入，不提供账号密码输入。
-
-收藏、历史与队列是本机功能，保存在 `BepInEx/config/PeakDangoMusic-Library.json`，不冒充云端同步。可在歌曲右侧收藏或加入队列。
-
-歌曲目录每页最多显示 30 首。翻页按钮固定在列表下方、播放栏上方。
-
-歌曲播放仍受平台版权、账号等级和区域限制。登录不代表所有歌曲都可播放；平台无权限或取流失败会显示错误。遇到音质解码错误时，请尝试普通 MP3 音质。
-
-## 地图悬浮歌词
-
-「悬浮歌词」里的地图天气效果支持风吹漂移、字上积雪、挂雨滴和靠近点燃的篝火或熔岩时的燃烧效果。
-
-独立进程负责音频输出和计时。PEAK 主线程停顿时，当前歌曲、单曲循环和已预缓存的续播可继续。画面恢复后，悬浮歌词按最新播放位置同步。
-
-侧栏“悬浮歌词”保留原有地图渲染：Dango两侧漂浮、整句/单词/固定整句逐字显示，以及Folia全部15种样式、本地字体、昼夜字色、独立柔和光晕和翻译。原有配置继续保留；逐字显现沿用 2.1.2 算法；只有逐行 LRC 时仍需按行时长估算，无法补出音源未提供的逐字时间戳。
-
-旧的 CMD 启动网易云/酷狗接口、LX/CDP/SMTC 桌面同步不再作为本版运行路径，不需要先启动外部音乐播放器或开放本机调试端口。旧脚本已备份并从新安装包移除。
+- 右 Shift 打开/收起播放器；关闭后可显示顶部小窗
+- 收藏 / 历史 / 队列保存在本机 `BepInEx/config/PeakDangoMusic-Library.json`
+- 音频由游戏内播放器解码；部分格式可能需要插件返回 **MP3/OGG**
 
 ## 安装
 
-需要 Windows x64、PEAK Mono 和 BepInEx 5。退出 PEAK，完整解压 **PeakDangoMusic-2.4.7-complete.zip**，运行「一键安装.cmd」。手动安装时复制 `BepInEx/plugins/PeakDangoMusic.dll` 和整个 `PeakDangoMusic` 文件夹，其中包括 `Muonium` 与 `Folia` 组件。独立音频进程使用随 `Folia` 组件附带的运行时。
+需要 **Windows x64**、**PEAK Mono**、**BepInEx 5**、**Node.js 18+**。
 
-雷霆管理器用户将两项复制到当前Profile的 `BepInEx/plugins`，再Start modded；不要只复制DLL，不要保留重复版本。安装器会检查文件清单并备份旧组件。
+1. 退出 PEAK  
+2. 解压完整包，运行 **一键安装.cmd**，或手动复制：
+   - `PeakDangoMusic.dll` → `BepInEx/plugins/`
+   - 整个 `PeakDangoMusic` 文件夹（含 `Muonium`、`Folia`、`MusicFreeHost`）→ `BepInEx/plugins/PeakDangoMusic/`
+3. 确认系统已安装 Node（`node -v`）  
+4. 启动游戏 → 主菜单 **音乐播放器** → 顶栏 **MusicFree** → 填插件路径/URL → **加载并检查插件** → 搜索播放
 
-运行时已内置校验过的 Temurin Java 21，用户无需安装 Java；它只作为隐藏子进程处理账号/曲库，不监听网络端口。新版本尚未发布到GitHub时，请使用本机已生成的对应安装包。
+Thunderstore Mod Manager：把 DLL 与 `PeakDangoMusic` 文件夹放进当前 Profile 的 `BepInEx/plugins`，再 Start modded；不要只复制 DLL。
 
-## 外观与环境音
+日志：`BepInEx/LogOutput.log`  
+配置：`BepInEx/config/local.peak.dangomusic.cfg`
 
-设置页支持界面调色盘、歌词自定义字色和胶囊小窗的位置调整。环境音融合可根据天气、水下、狭窄地形、反重力、地图混响和雾沼迷雾调整音乐音量与滤波，强度可配置。
+## 构建
 
-## 可选音频组件
-
-哔哩哔哩和 YouTube 的普通 AAC 音频，以及 QQ 和网易云返回的部分音频格式，需要本机 FFmpeg 转码后播放。在“设置”填写 ffmpeg.exe 路径；留空检测 universal-modder 已安装的版本。安装包不包含 FFmpeg。YouTube 可填写专用 HTTP 代理，修改后重启游戏生效，其他平台不使用它。
-
-原生平台的逐项实现与验收状态见 [平台状态](docs/PLATFORMS.md)。Spotify 按用户要求暂缓；汽水和 Apple Music 原生服务尚未完成。
-
-## 验证与限制
-
-验证记录见 [VERIFICATION.zh-CN.md](VERIFICATION.zh-CN.md)。扫码确认必须由用户本人完成；没有登录用户账号就不能宣称云端个人歌单及账号权限已实测通过。QQ原生搜索/取流和部分GD源可能受上游接口限制，页面会保留失败信息。
-
-已知历史问题：个别用户关闭设置后鼠标点击失效、键盘仍可操作，尚未专门复现修复。
-
-日志：`BepInEx/LogOutput.log`；普通配置：`BepInEx/config/local.peak.dangomusic.cfg`。反馈可用诊断页复制错误详情；请勿分享账号凭证文件或个人曲库文件。
-
-## 构建与许可
-
-需要 .NET SDK、JDK21+（设置JAVA_HOME或使用 `source/MuoniumBridge/build.py --jdk 路径`）、Node.js24+、npm和Python3。
+需要：**.NET SDK**、**JDK 21+**、**Node.js 24+**（含 npm）、**Python 3**。
 
 ```powershell
+# 可选：指定 JDK
+$env:JAVA_HOME = 'D:\Path\To\jdk-21'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+
 .\build.ps1 -GameRoot "你的PEAK安装目录"
 python tools/package.py
 ```
 
-对应源码与许可证见 [源码说明](SOURCE.md)。Muonium 原生服务的固定提交与修改清单见 [集成说明](docs/MUONIUM.md)。Temurin、Gson 和 ZXing 的许可与来源随组件提供，见 [NOTICE.md](NOTICE.md)。
+`GameRoot` 必须同时包含 `PEAK_Data` 与已安装的 `BepInEx`。
 
-关闭完整播放器后，即使未播放歌曲也保留胶囊入口。评论按实际平台ID请求：网易云、QQ、酷狗及哔哩哔哩；接口被拒会显示失败，未接入的平台不会借用网易云同名歌曲评论。
+Java 桥可单独构建：
+
+```powershell
+python source/MuoniumBridge/build.py --jdk "D:\Path\To\jdk-21"
+```
+
+## 使用 MusicFree 插件
+
+1. 准备你自己的 MusicFree 插件（本地 `.js` 或可访问的 URL）  
+2. 游戏内 **MusicFree** 页粘贴路径/URL  
+3. **加载并检查插件**，状态应显示「已就绪：\<platform\>」  
+4. 搜索 → 点歌播放；歌词随进度显示  
+
+请自行准备合法可用的插件；版权与接口可用性由插件作者与上游决定。
+
+## 架构（简图）
+
+```text
+MusicFree 插件 (.js)
+    → Node host（MusicFreeHost/host.js）
+    → MuoniumBridge MusicFreeAdapter
+    → AggregatePlayer 播放 + 歌词时间轴
+    → WorldLyrics / ScreenLyrics / FoliaView
+```
+
+原生网易云/QQ 等 Java 代码可能仍在源码树中，但 **本版 UI 与桥接默认只服务 MusicFree**。
+
+## 许可
+
+- Dango / 插件相关：**GPL-3.0**（见 [LICENSE](LICENSE)）  
+- Folia 及渲染适配：**AGPL-3.0**（见 [FOLIA-LICENSE.txt](FOLIA-LICENSE.txt)）  
+- Muonium 原生服务参考：**Apache-2.0**（见 [NOTICE.md](NOTICE.md)、[docs/MUONIUM.md](docs/MUONIUM.md)）  
+- MusicFree：AGPL-3.0（本仓库仅做宿主集成，不打包其应用）  
+- 详细上游与改动：[SOURCE.md](SOURCE.md)
+
+二次分发请保留上述许可证与出处。请勿提交账号凭证、个人曲库或已下载音频。
+
+## 验证与限制
+
+- 插件能否搜到歌、能否播，取决于插件实现与上游接口  
+- 部分音频为 m4a/flac 时，Unity 可能无法直接播放，需插件返回 mp3 或自行转码  
+- 扫码/云端账号功能已从本精简版移除；收藏与队列仅本机  
+- 日志与诊断：`BepInEx/LogOutput.log`；请勿分享凭证文件  
+
+上游验证记录见 [VERIFICATION.zh-CN.md](VERIFICATION.zh-CN.md)（原项目文档，部分内容对应多平台时代）。
