@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildProjectDirectory)/../../../..</GameRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../source/PeakDangoMusic/PeakDangoMusic/GdMusicApi.cs" Link="GdMusicApi.cs" />
+    <Compile Include="../../source/PeakDangoMusic/DangoMusic.Core/Lyrics*.cs" Link="%(Filename)%(Extension)" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameRoot)/PEAK_Data/Managed/Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

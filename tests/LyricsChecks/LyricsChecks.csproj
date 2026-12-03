@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../source/PeakDangoMusic/DangoMusic.Diagnostics/FailureDetail.cs" Link="FailureDetail.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/KugouApiReader.cs" Link="KugouApiReader.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/QqPublicLyricsClient.cs" Link="QqPublicLyricsClient.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/PlaybackBuffer.cs" Link="PlaybackBuffer.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/PlaybackSampler.cs" Link="PlaybackSampler.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/KugouLyricsCache.cs" Link="KugouLyricsCache.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/DesktopPlayback.cs" Link="DesktopPlayback.cs" />
+    <Compile Include="../../source/NetEaseBridge/Core/MusicTrack.cs" Link="MusicTrack.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/SongMatcher.cs" Link="SongMatcher.cs" />
+    <Compile Include="../../source/NetEaseBridge/Desktop/PlayerIdentity.cs" Link="PlayerIdentity.cs" />
+    <Compile Include="../../source/PeakDangoMusic/PeakDangoMusic/LyricContrast.cs" Link="LyricContrast.cs" />
+    <Compile Include="../../source/PeakDangoMusic/DangoMusic.Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="../../source/PeakDangoMusic/PeakDangoMusic/UnicodeScalar.cs" Link="UnicodeScalar.cs" />
+  </ItemGroup>
+</Project>
